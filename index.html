@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MICC — Método de Integração e Capacitação Corporativa</title>
+<meta name="description" content="Trilhas práticas de integração e capacitação para Administrativo, RH e Financeiro, com Libras, guia de voz por IA, gamificação e lembretes no WhatsApp.">
+
+<style>
+
+:root{--navy:#12264A;--sand:#D8C3A0;--brown:#6B4A2B;--gold:#C9A24B;--bg:#FAF7F2;--ink:#1B1B1B;--line:#E3DACB;--h:64px}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;line-height:1.5}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Cabeçalho */
+
+header{height:var(--h);background:#fff;border-bottom:2px solid var(--navy);display:flex;align-items:center;gap:12px;padding:0 16px;position:relative;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);background:none;border:0;cursor:pointer;text-align:left}
+.brand svg{width:44px;height:44px;flex:none}
+
+.brand small{display:block;font-size:11px;font-weight:400}
+
+nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+
+nav>button,.dd>button{background:none;border:0;padding:10px 14px;font-weight:700;color:var(--navy);cursor:pointer;border-radius:8px}
+nav>button:hover,.dd>button:hover,[aria-current=true].nv{background:var(--sand)}
+
+.nv[aria-current=true]{background:var(--sand)}
+.dd{position:relative}
+
+.menu{position:absolute;top:100%;left:0;width:min(350px,90vw);background:#fff;border:2px solid var(--navy);border-radius:12px;padding:6px;list-style:none;display:none;box-shadow:6px 6px 0 var(--sand)}
+.dd.open .menu,.dd:hover .menu,.dd:focus-within .menu{display:block}
+
+.dd.shut .menu{display:none!important}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--navy);font-weight:700}
+.menu button:hover{background:var(--sand)}
+.menu small{display:block;color:#444;font-weight:400}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:2px solid var(--navy);padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--brown);border-color:var(--brown)}
+.btn.alt{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn.alt:hover{background:var(--sand)}
+nav .btn{padding:9px 14px}
+
+/* Painéis deslizantes */
+
+main{flex:1;min-height:0;overflow:hidden;position:relative}
+.track{display:flex;width:400%;height:100%;transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.panel{width:25%;height:100%;overflow-y:auto;position:relative;padding:36px clamp(16px,5vw,72px) 150px}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(26px,3.4vw,38px);color:var(--navy);margin-bottom:12px;line-height:1.15}
+h3{color:var(--navy)}
+
+.lead{max-width:70ch;margin-bottom:20px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pos{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;background:#fff;border:2px solid var(--navy);border-radius:30px;padding:5px;z-index:20}
+.pos button{border:0;background:none;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:700;color:var(--navy);cursor:pointer}
+.pos button[aria-current=true]{background:var(--navy);color:#fff}
+.arrow{position:fixed;top:55%;width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:22px;cursor:pointer;z-index:20}
+.arrow:hover{background:var(--sand)}
+#prev{left:10px}#next{right:10px}
+
+/* Hero */
+
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;max-width:1180px;margin:0 auto;min-height:100%}
+.hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.1;color:var(--navy)}
+.hero p{font-size:18px;margin:18px 0 26px;max-width:52ch}
+.float{background:#fff;border:2px solid var(--navy);border-radius:18px;box-shadow:10px 10px 0 var(--sand);animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.stage{position:relative;height:300px;overflow:hidden;border-bottom:2px solid var(--navy)}
+.slide{position:absolute;inset:0;padding:18px;opacity:0;transition:opacity .5s;pointer-events:none;overflow:hidden}
+.slide.on{opacity:1;pointer-events:auto}
+.slide h3{font-size:18px}
+.slide>p{font-size:14px;margin:4px 0 12px}
+.ctl{display:flex;align-items:center;gap:6px;padding:10px 14px;flex-wrap:wrap}
+.ctl button{min-width:36px;height:36px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;font-weight:700;cursor:pointer;padding:0 8px}
+.ctl button[aria-current=true],.ctl button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sp{flex:1}
+.mini{display:flex;gap:8px;flex-wrap:wrap}
+.tile{flex:1;min-width:120px;border:2px solid var(--navy);border-radius:10px;padding:8px;font-size:13px;background:var(--bg)}
+.tile.wa{background:#D9F2D0;border-color:#1F7A3A}
+.chip{display:inline-block;background:var(--sand);color:var(--navy);padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700;margin:2px 2px 0 0}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--navy)}
+.vid{position:relative;height:100px;background:var(--navy);color:#fff;border-radius:10px;padding:10px;font-size:14px;margin-bottom:8px}
+.lib{position:absolute;right:8px;bottom:8px;background:var(--sand);color:var(--navy);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700}
+.cap{display:none;background:#000;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;margin-bottom:8px}
+.ccon .cap{display:block}
+
+/* Cards e seções */
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0 28px}
+.card{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:22px}
+.card h3{margin-bottom:8px}
+.card ul{margin:12px 0 18px 18px}
+.card li{margin:4px 0}
+.card.rec{background:var(--navy);color:#fff}
+.card.rec h3{color:var(--sand)}
+.card.rec .btn{background:var(--sand);color:var(--navy);border-color:var(--sand)}
+.badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:12px;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.price{font-size:34px;font-weight:700}
+.price small{font-size:15px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.game{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:var(--sand);border-color:var(--navy)}
+.ctrl{background:none;border:0;cursor:pointer;width:100%;text-align:center;color:var(--navy);font-weight:700}
+.ctrl svg{width:100%;max-width:340px;transition:transform .2s}
+.ctrl:hover svg{transform:scale(1.04)}
+form label{display:block;font-weight:700;font-size:14px;margin-top:10px}
+form input,form select{width:100%;padding:10px;border:2px solid var(--navy);border-radius:8px;background:#fff;margin-top:4px}
+#st{margin-top:10px;font-size:14px;min-height:20px;color:var(--brown);font-weight:700}
+
+/* Modal do jogo */
+
+.modal{position:fixed;inset:0;background:rgba(18,38,74,.75);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.box{background:#fff;border:3px solid var(--navy);border-radius:16px;max-width:560px;width:100%;padding:24px;max-height:90vh;overflow:auto}
+.box h3{margin:10px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;font-weight:700}
+.opt:hover{background:var(--sand)}
+.opt.ok{background:#1F6B33;color:#fff;border-color:#1F6B33}
+.opt.no{background:#9E2A22;color:#fff;border-color:#9E2A22}
+#fb{min-height:24px;font-weight:700;color:var(--brown)}
+
+/* Camaleão */
+
+.cham{position:fixed;right:12px;bottom:10px;width:160px;z-index:60;pointer-events:none}
+.cham svg{width:160px;height:110px;overflow:visible;display:block}
+.cham .body{pointer-events:auto;cursor:pointer}
+.fb{fill:var(--b)}.fc{fill:var(--c)}.fd{fill:var(--d)}
+.sb{stroke:var(--b)}.sc{stroke:var(--c)}.sd{stroke:var(--d)}
+.cham .fb,.cham .fc,.cham .fd,.cham .sb,.cham .sc,.cham .sd{transition:fill .4s,stroke .4s}
+.tip{position:absolute;right:0;bottom:114px;width:235px;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:12px;padding:10px;font-size:13px;opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}
+.tip.show{opacity:1;visibility:visible;pointer-events:auto}
+.tip button{margin-top:8px;padding:6px 10px;font-size:12px}
+
+/* Modo acessível */
+
+.a11y{font-size:112%}
+.a11y *{animation:none!important;transition-duration:.01ms!important}
+.a11y :focus-visible{outline:4px solid var(--brown)}
+@media(max-width:900px){.hero,.two,.game{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.arrow{display:none}}
+@media(max-width:640px){.hc,.brand small{display:none}nav>button,.dd>button{padding:8px 9px;font-size:14px}.cham{transform:scale(.65);transform-origin:100% 100%;bottom:62px}.pos{left:8px;transform:none}.pos button{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <button class="brand" data-go="0" aria-label="MICC — ir ao início">
+    <!-- Para usar a imagem oficial: troque este <svg> por <img src="logo-micc.png" alt="Emblema MICC" width="44" height="44"> -->
+    <svg viewBox="0 0 64 64" role="img" aria-label="Emblema MICC">
+      <circle cx="32" cy="32" r="30" fill="#12264A"/><circle cx="32" cy="32" r="25" fill="none" stroke="#C9A24B" stroke-width="2"/>
+      <text x="32" y="29" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#D8C3A0">MICC</text>
+      <ellipse cx="30" cy="42" rx="12" ry="5.5" fill="#D8C3A0"/><circle cx="20" cy="40" r="4" fill="#D8C3A0"/><circle cx="19" cy="39" r="1.3" fill="#12264A"/>
+      <path d="M42 42 C52 40 52 50 46 49 C43 48 44 45 47 46" fill="none" stroke="#D8C3A0" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span>MICC<small>Integração e Capacitação Corporativa</small></span>
+  </button>
+  <nav aria-label="Principal">
+    <button class="nv" data-go="1">Sobre</button>
+    <div class="dd">
+      <button class="nv" data-go="2" aria-haspopup="true">Solução ▾</button>
+      <ul class="menu">
+        <li><button data-go="2" data-t="#s1">Trilhas por Setor (Adm, RH e Financeiro)<small>Capacitação prática em rotinas e sistemas internos.</small></button></li>
+        <li><button data-go="2" data-t="#s2">Acessibilidade Nativa (Libras e Legendas)<small>Inclusão sensorial integrada em todas as aulas.</small></button></li>
+        <li><button data-go="2" data-t="#s3">Agente Guia de Voz por IA<small>Orientação falada passo a passo durante o aprendizado.</small></button></li>
+        <li><button data-go="2" data-t="#s4">Lembretes via API do WhatsApp<small>Notificações automáticas para evitar abandono das trilhas.</small></button></li>
+        <li><button data-go="2" data-t="#s5">Desafio Gamificado (Jogar Agora)<small>Seleciona e desliza até o bloco da gamificação.</small></button></li>
+      </ul>
+    </div>
+    <button class="nv" data-go="3">Planos</button>
+    <button class="btn hc" data-go="1" data-t="#form">Agendar demonstração</button>
+  </nav>
+</header>
+
+<main>
+<div class="track">
+
+  <!-- PAINEL 0 · INÍCIO -->
+  <section class="panel" aria-label="Início">
+    <div class="hero">
+      <div>
+        <h1>Integre e capacite sua equipe no piloto automático — com inclusão real desde o primeiro dia.</h1>
+        <p>Trilhas práticas para os setores Administrativo, RH e Financeiro com gamificação, lembretes no WhatsApp, Libras e guia de voz por IA.</p>
+        <div class="row">
+          <button class="btn" data-go="1" data-t="#form">Agendar demonstração gratuita</button>
+          <button class="btn alt" id="vid">Ver vídeo explicativo</button>
+        </div>
+      </div>
+      <div class="float" role="region" aria-roledescription="carrossel" aria-label="Como o MICC funciona">
+        <div class="stage" aria-live="off">
+          <div class="slide on">
+            <h3>1. Estruture suas trilhas sem travar os veteranos.</h3>
+            <p>Setup em 3 passos organizando trilhas para Adm, RH e Financeiro.</p>
+            <div class="mini">
+              <div class="tile"><b>Passo 1</b><br>Escolha os setores<br><span class="chip">Adm</span><span class="chip">RH</span><span class="chip">Financeiro</span></div>
+              <div class="tile"><b>Passo 2</b><br>Monte as trilhas<div class="bar"><i style="width:60%"></i></div>3 de 5 módulos</div>
+              <div class="tile"><b>Passo 3</b><br>Publique<br><span class="chip">✔ Trilhas ativas</span></div>
+            </div>
+          </div>
+          <div class="slide">
+            <h3>2. Capacitação acessível com Libras, voz IA e gamificação.</h3>
+            <p>Micro-módulo com janela de Libras, legendas sincronizadas e pontuação na trilha.</p>
+            <div class="vid">▶ Micro-módulo: emitir nota fiscal<div class="lib">🤟 Libras</div></div>
+            <div class="cap">Legenda: clique em “Nova nota” para começar.</div>
+            <div class="mini"><span class="chip">🎙 Agente de IA por Voz</span><span class="chip">⭐ 120 pts · Trilha 2 de 5</span></div>
+          </div>
+          <div class="slide">
+            <h3>3. Lembretes no WhatsApp e controle real de conclusão.</h3>
+            <p>Notificação pela API do WhatsApp e painel do gestor em tempo real.</p>
+            <div class="mini">
+              <div class="tile wa"><b>WhatsApp · MICC</b><br>Oi, Ana! Falta 1 etapa para concluir a trilha de hoje. 💪<br><small>Responda “OK” para continuar.</small></div>
+              <div class="tile"><b>Painel do gestor</b><br>Ana · Financeiro<div class="bar"><i style="width:100%"></i></div><span class="chip">100% integrado</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ctl">
+          <button id="cprev" aria-label="Cena anterior">‹</button>
+          <button data-s="0" aria-current="true" aria-label="Cena 1">1</button>
+          <button data-s="1" aria-label="Cena 2">2</button>
+          <button data-s="2" aria-label="Cena 3">3</button>
+          <button id="cnext" aria-label="Próxima cena">›</button>
+          <span class="sp"></span>
+          <button id="cpause" aria-pressed="false" aria-label="Pausar ou retomar">⏸</button>
+          <button id="csound" aria-pressed="false" aria-label="Ativar som (leitura em voz alta)">🔇</button>
+          <button id="ccc" aria-pressed="true" aria-label="Legendas">CC</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL 1 · SOBRE + CONTATO -->
+  <section class="panel" aria-label="Sobre">
+    <div class="wrap two">
+      <div>
+        <h2>Sobre o MICC</h2>
+        <p class="lead">O MICC (Método de Integração e Capacitação Corporativa) nasceu da união entre engenharia de software e vivência real em docência profissional e gestão de pessoas. Liderado por Antônio Carlos da Silva Carvalho e Júlia Aureliano Cordeiro, o método resolve um gargalo crítico das empresas: substituir o treinamento repetitivo e improvisado por trilhas digitais ágeis, acessíveis e mensuráveis — acelerando a produtividade de novos colaboradores e promovendo a inclusão real de profissionais PcDs e neurodivergentes.</p>
+        <div class="row">
+          <button class="btn" id="wa">WhatsApp Comercial</button>
+          <a class="btn alt" href="mailto:contato@micc.com.br">contato@micc.com.br</a>
+        </div>
+      </div>
+      <form class="card" id="form">
+        <h3>Agende sua demonstração gratuita</h3>
+        <label>Nome<input name="nome" required autocomplete="name"></label>
+        <label>Empresa<input name="empresa" required autocomplete="organization"></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" required autocomplete="tel" placeholder="(87) 99999-9999"></label>
+        <label>Setor principal<select name="setor"><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Vários setores</option></select></label>
+        <label>Tamanho da equipe<select name="equipe"><option>Até 15 colaboradores</option><option>16 a 50</option><option>51 a 150</option><option>Mais de 150</option></select></label>
+        <input type="hidden" name="plano" id="plano">
+        <p style="margin-top:14px"><button class="btn" type="submit">Enviar pedido de demonstração</button></p>
+        <p id="st" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- PAINEL 2 · SOLUÇÃO + GAMIFICAÇÃO -->
+  <section class="panel" aria-label="Solução">
+    <div class="wrap">
+      <h2>Uma trilha para cada setor, acessível para todos</h2>
+      <div id="s1">
+        <p class="lead"><b>Trilhas por Setor:</b> capacitação prática em rotinas e sistemas internos.</p>
+        <div class="grid3">
+          <div class="card"><h3>Setor Administrativo</h3><p>Padronize atendimentos, fluxos internos, protocolos e uso de ferramentas do dia a dia, eliminando erros operacionais nos primeiros 90 dias.</p></div>
+          <div class="card"><h3>Recursos Humanos (RH)</h3><p>Automatize a integração cultural, políticas internas e treinamentos obrigatórios com acompanhamento individual e acessibilidade garantida para PcDs e neurodivergentes.</p></div>
+          <div class="card"><h3>Setor Financeiro</h3><p>Treine novos analistas e assistentes no passo a passo de ERPs, emissão de notas, conciliações e rotinas fiscais sem comprometer o tempo dos especialistas da área.</p></div>
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:0">
+        <div class="card" id="s2"><h3>Acessibilidade Nativa</h3><p>Janela de Libras e legendas sincronizadas: inclusão sensorial integrada em todas as aulas.</p></div>
+        <div class="card" id="s3"><h3>Agente Guia de Voz por IA</h3><p>Orientação falada passo a passo durante o aprendizado.</p></div>
+        <div class="card" id="s4"><h3>Lembretes via API do WhatsApp</h3><p>Notificações automáticas para evitar o abandono das trilhas.</p></div>
+      </div>
+      <div class="card game" id="s5">
+        <div>
+          <h3 style="font-size:26px">Onboarding que engaja de verdade</h3>
+          <p style="margin:10px 0 16px">Transforme processos repetitivos em missões práticas com pontuação, conquistas e evolução visível a cada etapa concluída.</p>
+          <button class="btn" id="play2">Jogar agora</button>
+        </div>
+        <div style="text-align:center">
+          <button class="ctrl" id="play" aria-label="Jogar o desafio Missão Onboarding, Nível 1">
+            <svg viewBox="0 0 300 150" aria-hidden="true">
+              <rect x="4" y="16" width="292" height="118" rx="14" fill="#E8E4DC" stroke="#12264A" stroke-width="4"/>
+              <rect x="20" y="30" width="260" height="90" rx="8" fill="#12264A"/>
+              <path d="M52 52h16v14h14v16H68v14H52V82H38V66h14z" fill="#1B1B1B" stroke="#D8C3A0" stroke-width="2"/>
+              <text x="150" y="50" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#D8C3A0">MISSÃO ONBOARDING: NÍVEL 1</text>
+              <rect x="105" y="58" width="90" height="28" rx="14" fill="#C9A24B"/>
+              <text x="150" y="77" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#12264A">▶ PLAY</text>
+              <rect x="116" y="98" width="28" height="8" rx="4" fill="#D8C3A0"/><rect x="156" y="98" width="28" height="8" rx="4" fill="#D8C3A0"/>
+              <text x="130" y="116" text-anchor="middle" font-family="Arial" font-size="7" fill="#D8C3A0">SELECT</text><text x="170" y="116" text-anchor="middle" font-family="Arial" font-size="7" fill="#D8C3A0">START</text>
+              <circle cx="222" cy="92" r="12" fill="#C8372D"/><circle cx="250" cy="80" r="12" fill="#C8372D"/>
+              <text x="222" y="96" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">B</text><text x="250" y="84" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">A</text>
+            </svg>
+            <span>Apertar Start para testar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL 3 · PLANOS -->
+  <section class="panel" aria-label="Planos">
+    <div class="wrap">
+      <h2>Planos de contratação e implantação</h2>
+      <p class="lead">Escolha o plano ideal para o tamanho da sua equipe e comece a integrar sem improviso.</p>
+      <div class="grid3">
+        <div class="card"><h3>MICC Essencial</h3><p>Porta de entrada</p><div class="price">R$ 247<small>/mês</small></div>
+          <ul><li>Até 15 colaboradores</li><li>Trilhas em vídeo e tutoriais</li><li>Libras e legendas nativas</li><li>Painel básico de progresso</li></ul>
+          <button class="btn" data-plan="essencial">Contratar o Essencial</button></div>
+        <div class="card rec"><span class="badge">RECOMENDADO</span><h3>MICC Pro</h3><p>Equilíbrio entre recursos e custo</p><div class="price">R$ 597<small>/mês</small></div>
+          <ul><li>Até 50 colaboradores</li><li>Tudo do Essencial +</li><li>Lembretes via API WhatsApp</li><li>Gamificação + IA tira-dúvidas</li></ul>
+          <button class="btn" data-plan="pro">Contratar o Pro</button></div>
+        <div class="card"><h3>MICC Enterprise</h3><p>Corporativo / Multi-setor</p><div class="price">R$ 1.197<small>/mês</small></div>
+          <ul><li>Até 150 colaboradores</li><li>Tudo do Plano Pro +</li><li>Agente Guia de Voz por IA</li><li>Multi-setores + Setup assistido</li></ul>
+          <button class="btn" data-plan="enterprise">Contratar o Enterprise</button></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<button class="arrow" id="prev" aria-label="Painel anterior">‹</button>
+<button class="arrow" id="next" aria-label="Próximo painel">›</button>
+<div class="pos" role="group" aria-label="Posição na página">
+  <button data-go="0">Início</button><button data-go="1">Sobre</button><button data-go="2">Solução</button><button data-go="3">Planos</button>
+</div>
+
+<!-- Modal do desafio -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Desafio gamificado MICC">
+  <div class="box"><button class="btn alt" id="x" style="float:right;padding:6px 12px" aria-label="Fechar desafio">✕</button><div id="gbox"></div></div>
+</div>
+
+<!-- Camaleão -->
+<div class="cham" id="cham">
+  <div class="tip" id="tip" role="status">Adapto o treinamento ao seu ritmo! Clique para mudar minha cor ou ativar o modo acessível.<br><button class="btn alt" id="acc" aria-pressed="false">Modo acessível</button></div>
+  <svg viewBox="0 0 160 110" aria-hidden="false" role="img" aria-label="Camaleão mascote do MICC">
+    <g class="body" id="cb" tabindex="0" role="button" aria-label="Mudar a cor do camaleão">
+      <path class="sb" d="M130 70 C158 64 156 100 138 96 C124 93 126 80 136 82" fill="none" stroke-width="9" stroke-linecap="round"/>
+      <path d="M66 84 L62 100 M110 84 L114 100" class="sc" fill="none" stroke-width="10" stroke-linecap="round"/>
+      <path d="M66 84 L62 100 M110 84 L114 100" class="sb" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <ellipse class="fb sc" cx="88" cy="62" rx="46" ry="28" stroke-width="3"/>
+      <path class="fc" d="M70 36 L78 25 L86 36 L94 26 L102 37 L110 29 L118 42 Z"/>
+      <path class="sd" d="M62 78 Q90 92 124 76" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <circle class="fd" cx="86" cy="62" r="4"/><circle class="fd" cx="102" cy="66" r="4"/><circle class="fd" cx="116" cy="58" r="3.5"/>
+      <ellipse class="fb sc" cx="48" cy="54" rx="28" ry="22" stroke-width="3"/>
+      <path class="fc" d="M30 40 L48 17 L66 38 Z"/>
+      <path class="sc" d="M22 63 Q34 70 46 63" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+      <g class="eye"><circle class="fd sc" cx="40" cy="47" r="10" stroke-width="3"/><circle class="pupil fc" cx="40" cy="47" r="5"/></g>
+      <g class="eye"><circle class="fd sc" cx="62" cy="45" r="8" stroke-width="3"/><circle class="pupil fc" cx="62" cy="45" r="4"/></g>
+    </g>
+    <line id="tl" x1="24" y1="64" x2="24" y2="64" stroke="#D9667A" stroke-width="5" stroke-linecap="round" style="opacity:0"/>
+    <circle id="tt" cx="24" cy="64" r="0" fill="#C0394F"/>
+  </svg>
+</div>
+
+
+<script>
+
+/* ===== CONFIGURAÇÃO — edite aqui ===== */
+
+const CONFIG = {
+  whatsapp: "[INSERIR LINK/NÚMERO WHATSAPP]",   // ex.: "5587999999999" ou "https://wa.me/5587999999999"
+  email: "contato@micc.com.br",
+  webhook: "",                                  // opcional: URL de Formspree, Make, Zapier, Google Apps Script etc.
+  checkout: {                                   // links de contratação por plano
+    essencial: "[INSERIR LINK DE CHECKOUT OU WHATSAPP/FORMULÁRIO]",
+    pro: "[INSERIR LINK DE CHECKOUT OU WHATSAPP/FORMULÁRIO]",
+    enterprise: "[INSERIR LINK DE CHECKOUT OU WHATSAPP/FORMULÁRIO]"
+  }
+};
+/* ====================================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isSet=v=>!!v&&!/[\[\]]/.test(v);
+const waLink=(t='')=>{const w=CONFIG.whatsapp;if(!isSet(w))return null;return /^https?:/.test(w)?w:`https://wa.me/${w.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`};
+
+/* ---- Deslizamento horizontal ---- */
+const panels=$$('.panel'),track=$('.track');let cur=0;
+function go(i,t){
+  cur=Math.max(0,Math.min(panels.length-1,i));
+  track.style.transform=`translateX(-${cur*25}%)`;
+  panels.forEach((p,k)=>{p.inert=k!==cur;p.setAttribute('aria-hidden',String(k!==cur))});
+  $$('.pos [data-go], nav>[data-go]:not(.btn), .dd>[data-go]').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.go===cur)));
+  const p=panels[cur];
+  if(t){const el=$(t);setTimeout(()=>p.scrollTo({top:Math.max(0,el.offsetTop-24),behavior:reduce?'auto':'smooth'}),reduce?0:350)}else p.scrollTop=0;
+}
+$('main').addEventListener('scroll',e=>{e.target.scrollLeft=0});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeGame();$$('.dd').forEach(d=>d.classList.remove('open'))}
+  if(document.activeElement===document.body&&!$('#modal').classList.contains('open')){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');
+  if(!e.target.closest('.dd'))$$('.dd').forEach(d=>d.classList.remove('open'));
+  if(!b)return;
+  const dd=b.closest('.dd');
+  if(dd){if(b.matches('.dd>button')){dd.classList.remove('shut');dd.classList.toggle('open')}else{dd.classList.remove('open');dd.classList.add('shut')}}
+  closeGame();go(+b.dataset.go,b.dataset.t);
+});
+$$('.dd').forEach(d=>d.addEventListener('mouseleave',()=>d.classList.remove('shut','open')));
+
+/* ---- Carrossel ---- */
+const slides=$$('.slide'),ind=$$('[data-s]');let si=0,playing=!reduce,sound=false,timer;
+function show(n){
+  si=(n+slides.length)%slides.length;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===si));
+  ind.forEach(b=>b.setAttribute('aria-current',String(+b.dataset.s===si)));
+  if(sound&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('h3',slides[si]).textContent);u.lang='pt-BR';speechSynthesis.speak(u)}
+}
+function tick(){clearInterval(timer);if(playing)timer=setInterval(()=>show(si+1),6500);$('#cpause').textContent=playing?'⏸':'▶';$('#cpause').setAttribute('aria-pressed',String(!playing))}
+$('#cprev').onclick=()=>{show(si-1);tick()};$('#cnext').onclick=()=>{show(si+1);tick()};
+ind.forEach(b=>b.onclick=()=>{show(+b.dataset.s);tick()});
+$('#cpause').onclick=()=>{playing=!playing;tick()};
+$('#csound').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',String(sound));if(sound)show(si);else if('speechSynthesis' in window)speechSynthesis.cancel()};
+$('#ccc').onclick=e=>{const on=document.body.classList.toggle('ccon');e.currentTarget.setAttribute('aria-pressed',String(on))};
+document.body.classList.add('ccon');
+$('#vid').onclick=()=>{playing=!reduce;show(0);tick()};
+
+/* ---- Contato ---- */
+$('#wa').onclick=()=>{const l=waLink('Olá! Quero conhecer o MICC.');l?open(l,'_blank','noopener'):$('#st').textContent='Defina o WhatsApp em CONFIG.whatsapp. Enquanto isso, use o formulário ou o e-mail.'};
+$('#form').onsubmit=async e=>{
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),st=$('#st');
+  const msg=`Olá! Quero agendar uma demonstração do MICC.\nNome: ${d.nome}\nEmpresa: ${d.empresa}\nWhatsApp: ${d.whatsapp}\nSetor: ${d.setor}\nEquipe: ${d.equipe}\nPlano: ${d.plano||'a definir'}`;
+  if(isSet(CONFIG.webhook)){
+    try{await fetch(CONFIG.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});st.textContent='Recebemos seu pedido! Retornaremos em breve.';e.target.reset();return}
+    catch(_){st.textContent='Não foi possível enviar agora. Abrindo outro canal…'}
+  }
+  const wa=waLink(msg);
+  if(wa)open(wa,'_blank','noopener');else location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Demonstração MICC')}&body=${encodeURIComponent(msg)}`;
+};
+$$('[data-plan]').forEach(b=>b.onclick=()=>{const k=b.dataset.plan,l=CONFIG.checkout[k];if(isSet(l))open(l,'_blank','noopener');else{$('#plano').value='MICC '+k;$('#st').textContent='Plano selecionado: MICC '+k+'. Preencha para falarmos com você.'}});
+
+/* ---- Desafio gamificado ---- */
+const Q=[
+ {s:'Administrativo',q:'Um cliente liga reclamando de um protocolo atrasado. Qual é a melhor primeira ação?',o:['Transferir a ligação sem explicar nada','Registrar o protocolo, consultar o status e informar o prazo','Pedir que ele ligue em outro dia'],a:1,f:'Registrar, verificar e dar um prazo claro reduz retrabalho.'},
+ {s:'RH',q:'Um colaborador surdo começa hoje. O que garantir na integração?',o:['Enviar apenas um PDF','Trilha com Libras e legendas desde o primeiro dia','Esperar que ele peça ajuda'],a:1,f:'Acessibilidade nativa evita que a inclusão dependa de pedidos.'},
+ {s:'Financeiro',q:'Na conciliação, há uma diferença de R$ 50 entre extrato e ERP. O que fazer?',o:['Ajustar o lançamento sem registrar o motivo','Ignorar, pois o valor é pequeno','Investigar a origem, documentar e corrigir pelo procedimento'],a:2,f:'Rastreabilidade é a base de qualquer rotina fiscal.'}
+];
+let qi=0,pts=0,lock=false;const modal=$('#modal'),gbox=$('#gbox');
+function render(){
+  if(qi>=Q.length){
+    gbox.innerHTML=`<span class="chip">Missão concluída</span><h3>${pts} de ${Q.length*100} pontos</h3><p style="margin-bottom:16px">${pts===300?'Nível 1 dominado! Imagine isso com a sua equipe, trilha por trilha.':'Bom começo! Com trilhas guiadas, cada etapa vira aprendizado prático.'}</p><div class="row"><button class="btn" data-go="1" data-t="#form">Agendar demonstração</button><button class="btn alt" data-go="3">Escolher um plano</button><button class="btn alt" id="again">Jogar de novo</button></div>`;return}
+  const x=Q[qi];
+  gbox.innerHTML=`<span class="chip">${x.s} · ${qi+1} de ${Q.length}</span><h3>${x.q}</h3>`+x.o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('')+`<p id="fb" role="status"></p><p>Pontos: <b>${pts}</b></p>`;
+}
+function openGame(){qi=0;pts=0;lock=false;render();modal.classList.add('open');$('#x').focus()}
+function closeGame(){modal.classList.remove('open')}
+gbox.addEventListener('click',e=>{
+  if(e.target.id==='again'){openGame();return}
+  const o=e.target.closest('.opt');if(!o||lock)return;lock=true;
+  const x=Q[qi],i=+o.dataset.i,ok=i===x.a;
+  o.classList.add(ok?'ok':'no');if(!ok)$$('.opt',gbox)[x.a].classList.add('ok');
+  if(ok)pts+=100;
+  $('#fb').textContent=(ok?'Correto! +100 pontos. ':'Quase! ')+x.f;
+  setTimeout(()=>{qi++;lock=false;render()},1800);
+});
+$('#play').onclick=openGame;$('#play2').onclick=openGame;$('#x').onclick=closeGame;
+modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});
+
+/* ---- Camaleão ---- */
+const P=[{b:'#12264A',c:'#6B4A2B',d:'#D8C3A0'},{b:'#D8C3A0',c:'#12264A',d:'#6B4A2B'},{b:'#6B4A2B',c:'#D8C3A0',d:'#12264A'}];
+let pi=0;const ch=$('#cham'),svg=$('svg',ch),cb=$('#cb'),tip=$('#tip'),tl=$('#tl'),tt=$('#tt');
+function paint(){const p=P[pi];ch.style.setProperty('--b',p.b);ch.style.setProperty('--c',p.c);ch.style.setProperty('--d',p.d)}
+let tipT;const hideTip=()=>{clearTimeout(tipT);tipT=setTimeout(()=>tip.classList.remove('show'),3500)};
+function showTip(){tip.classList.add('show');hideTip()}
+tip.onmouseenter=()=>clearTimeout(tipT);tip.onmouseleave=hideTip;
+const nextColor=()=>{pi=(pi+1)%3;paint();showTip()};
+cb.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')nextColor()});
+cb.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')nextColor()});
+cb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextColor()}});
+$('#acc').onclick=e=>{const on=document.documentElement.classList.toggle('a11y');e.currentTarget.setAttribute('aria-pressed',String(on))};
+paint();setTimeout(showTip,2000);
+
+/* Olhos acompanham o ponteiro / toque */
+const eyes=$$('.eye',svg);
+function look(x,y){eyes.forEach(g=>{
+  const r=$('circle',g).getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,a=Math.atan2(y-cy,x-cx),d=Math.min(3,Math.hypot(x-cx,y-cy)/25);
+  $('.pupil',g).setAttribute('transform',`translate(${(Math.cos(a)*d).toFixed(2)} ${(Math.sin(a)*d).toFixed(2)})`)})}
+addEventListener('pointermove',e=>look(e.clientX,e.clientY));
+addEventListener('pointerdown',e=>look(e.clientX,e.clientY));
+
+/* Língua: só ao clicar/tocar numa opção */
+let busy=false;
+function shoot(el){
+  if(reduce||busy)return;busy=true;
+  const r=el.getBoundingClientRect(),pt=new DOMPoint(r.left+r.width/2,r.top+r.height/2).matrixTransform(svg.getScreenCTM().inverse());
+  const ox=24,oy=64,A=130,H=70,R=220,t0=performance.now();tl.style.opacity=1;
+  (function f(t){
+    const e=t-t0;
+    if(e>A+H+R){tl.style.opacity=0;tt.setAttribute('r',0);busy=false;return}
+    const k=e<A?1-Math.pow(1-e/A,3):e<A+H?1:1-(e-A-H)/R,x=ox+(pt.x-ox)*k,y=oy+(pt.y-oy)*k;
+    tl.setAttribute('x2',x);tl.setAttribute('y2',y);tt.setAttribute('cx',x);tt.setAttribute('cy',y);tt.setAttribute('r',7*Math.min(1,k*3));
+    requestAnimationFrame(f)})(t0);
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#cham'))return;
+  const el=e.target.closest('button,a,select,[data-go],[data-plan]');if(el)shoot(el);
+},true);
+
+go(0);show(0);tick();
+</script>
+</body>
+</html>
