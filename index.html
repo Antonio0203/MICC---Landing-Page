@@ -357,3 +357,153 @@ form input,form select{width:100%;padding:10px;border:2px solid var(--navy);bord
     <circle id="tt" cx="24" cy="64" r="0" fill="#C0394F"/>
   </svg>
 </div>
+
+
+<script>
+
+/* ===== CONFIGURAÇÃO — edite aqui ===== */
+
+const CONFIG = {
+  whatsapp: "[INSERIR LINK/NÚMERO WHATSAPP]",   // ex.: "5587999999999" ou "https://wa.me/5587999999999"
+  email: "contato@micc.com.br",
+  webhook: "",                                  // opcional: URL de Formspree, Make, Zapier, Google Apps Script etc.
+  checkout: {                                   // links de contratação por plano
+    essencial: "[INSERIR LINK DE CHECKOUT OU WHATSAPP/FORMULÁRIO]",
+    pro: "[INSERIR LINK DE CHECKOUT OU WHATSAPP/FORMULÁRIO]",
+    enterprise: "[INSERIR LINK DE CHECKOUT OU WHATSAPP/FORMULÁRIO]"
+  }
+};
+/* ====================================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isSet=v=>!!v&&!/[\[\]]/.test(v);
+const waLink=(t='')=>{const w=CONFIG.whatsapp;if(!isSet(w))return null;return /^https?:/.test(w)?w:`https://wa.me/${w.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`};
+
+/* ---- Deslizamento horizontal ---- */
+const panels=$$('.panel'),track=$('.track');let cur=0;
+function go(i,t){
+  cur=Math.max(0,Math.min(panels.length-1,i));
+  track.style.transform=`translateX(-${cur*25}%)`;
+  panels.forEach((p,k)=>{p.inert=k!==cur;p.setAttribute('aria-hidden',String(k!==cur))});
+  $$('.pos [data-go], nav>[data-go]:not(.btn), .dd>[data-go]').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.go===cur)));
+  const p=panels[cur];
+  if(t){const el=$(t);setTimeout(()=>p.scrollTo({top:Math.max(0,el.offsetTop-24),behavior:reduce?'auto':'smooth'}),reduce?0:350)}else p.scrollTop=0;
+}
+$('main').addEventListener('scroll',e=>{e.target.scrollLeft=0});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeGame();$$('.dd').forEach(d=>d.classList.remove('open'))}
+  if(document.activeElement===document.body&&!$('#modal').classList.contains('open')){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');
+  if(!e.target.closest('.dd'))$$('.dd').forEach(d=>d.classList.remove('open'));
+  if(!b)return;
+  const dd=b.closest('.dd');
+  if(dd){if(b.matches('.dd>button')){dd.classList.remove('shut');dd.classList.toggle('open')}else{dd.classList.remove('open');dd.classList.add('shut')}}
+  closeGame();go(+b.dataset.go,b.dataset.t);
+});
+$$('.dd').forEach(d=>d.addEventListener('mouseleave',()=>d.classList.remove('shut','open')));
+
+/* ---- Carrossel ---- */
+const slides=$$('.slide'),ind=$$('[data-s]');let si=0,playing=!reduce,sound=false,timer;
+function show(n){
+  si=(n+slides.length)%slides.length;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===si));
+  ind.forEach(b=>b.setAttribute('aria-current',String(+b.dataset.s===si)));
+  if(sound&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('h3',slides[si]).textContent);u.lang='pt-BR';speechSynthesis.speak(u)}
+}
+function tick(){clearInterval(timer);if(playing)timer=setInterval(()=>show(si+1),6500);$('#cpause').textContent=playing?'⏸':'▶';$('#cpause').setAttribute('aria-pressed',String(!playing))}
+$('#cprev').onclick=()=>{show(si-1);tick()};$('#cnext').onclick=()=>{show(si+1);tick()};
+ind.forEach(b=>b.onclick=()=>{show(+b.dataset.s);tick()});
+$('#cpause').onclick=()=>{playing=!playing;tick()};
+$('#csound').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',String(sound));if(sound)show(si);else if('speechSynthesis' in window)speechSynthesis.cancel()};
+$('#ccc').onclick=e=>{const on=document.body.classList.toggle('ccon');e.currentTarget.setAttribute('aria-pressed',String(on))};
+document.body.classList.add('ccon');
+$('#vid').onclick=()=>{playing=!reduce;show(0);tick()};
+
+/* ---- Contato ---- */
+$('#wa').onclick=()=>{const l=waLink('Olá! Quero conhecer o MICC.');l?open(l,'_blank','noopener'):$('#st').textContent='Defina o WhatsApp em CONFIG.whatsapp. Enquanto isso, use o formulário ou o e-mail.'};
+$('#form').onsubmit=async e=>{
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),st=$('#st');
+  const msg=`Olá! Quero agendar uma demonstração do MICC.\nNome: ${d.nome}\nEmpresa: ${d.empresa}\nWhatsApp: ${d.whatsapp}\nSetor: ${d.setor}\nEquipe: ${d.equipe}\nPlano: ${d.plano||'a definir'}`;
+  if(isSet(CONFIG.webhook)){
+    try{await fetch(CONFIG.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});st.textContent='Recebemos seu pedido! Retornaremos em breve.';e.target.reset();return}
+    catch(_){st.textContent='Não foi possível enviar agora. Abrindo outro canal…'}
+  }
+  const wa=waLink(msg);
+  if(wa)open(wa,'_blank','noopener');else location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Demonstração MICC')}&body=${encodeURIComponent(msg)}`;
+};
+$$('[data-plan]').forEach(b=>b.onclick=()=>{const k=b.dataset.plan,l=CONFIG.checkout[k];if(isSet(l))open(l,'_blank','noopener');else{$('#plano').value='MICC '+k;$('#st').textContent='Plano selecionado: MICC '+k+'. Preencha para falarmos com você.'}});
+
+/* ---- Desafio gamificado ---- */
+const Q=[
+ {s:'Administrativo',q:'Um cliente liga reclamando de um protocolo atrasado. Qual é a melhor primeira ação?',o:['Transferir a ligação sem explicar nada','Registrar o protocolo, consultar o status e informar o prazo','Pedir que ele ligue em outro dia'],a:1,f:'Registrar, verificar e dar um prazo claro reduz retrabalho.'},
+ {s:'RH',q:'Um colaborador surdo começa hoje. O que garantir na integração?',o:['Enviar apenas um PDF','Trilha com Libras e legendas desde o primeiro dia','Esperar que ele peça ajuda'],a:1,f:'Acessibilidade nativa evita que a inclusão dependa de pedidos.'},
+ {s:'Financeiro',q:'Na conciliação, há uma diferença de R$ 50 entre extrato e ERP. O que fazer?',o:['Ajustar o lançamento sem registrar o motivo','Ignorar, pois o valor é pequeno','Investigar a origem, documentar e corrigir pelo procedimento'],a:2,f:'Rastreabilidade é a base de qualquer rotina fiscal.'}
+];
+let qi=0,pts=0,lock=false;const modal=$('#modal'),gbox=$('#gbox');
+function render(){
+  if(qi>=Q.length){
+    gbox.innerHTML=`<span class="chip">Missão concluída</span><h3>${pts} de ${Q.length*100} pontos</h3><p style="margin-bottom:16px">${pts===300?'Nível 1 dominado! Imagine isso com a sua equipe, trilha por trilha.':'Bom começo! Com trilhas guiadas, cada etapa vira aprendizado prático.'}</p><div class="row"><button class="btn" data-go="1" data-t="#form">Agendar demonstração</button><button class="btn alt" data-go="3">Escolher um plano</button><button class="btn alt" id="again">Jogar de novo</button></div>`;return}
+  const x=Q[qi];
+  gbox.innerHTML=`<span class="chip">${x.s} · ${qi+1} de ${Q.length}</span><h3>${x.q}</h3>`+x.o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('')+`<p id="fb" role="status"></p><p>Pontos: <b>${pts}</b></p>`;
+}
+function openGame(){qi=0;pts=0;lock=false;render();modal.classList.add('open');$('#x').focus()}
+function closeGame(){modal.classList.remove('open')}
+gbox.addEventListener('click',e=>{
+  if(e.target.id==='again'){openGame();return}
+  const o=e.target.closest('.opt');if(!o||lock)return;lock=true;
+  const x=Q[qi],i=+o.dataset.i,ok=i===x.a;
+  o.classList.add(ok?'ok':'no');if(!ok)$$('.opt',gbox)[x.a].classList.add('ok');
+  if(ok)pts+=100;
+  $('#fb').textContent=(ok?'Correto! +100 pontos. ':'Quase! ')+x.f;
+  setTimeout(()=>{qi++;lock=false;render()},1800);
+});
+$('#play').onclick=openGame;$('#play2').onclick=openGame;$('#x').onclick=closeGame;
+modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});
+
+/* ---- Camaleão ---- */
+const P=[{b:'#12264A',c:'#6B4A2B',d:'#D8C3A0'},{b:'#D8C3A0',c:'#12264A',d:'#6B4A2B'},{b:'#6B4A2B',c:'#D8C3A0',d:'#12264A'}];
+let pi=0;const ch=$('#cham'),svg=$('svg',ch),cb=$('#cb'),tip=$('#tip'),tl=$('#tl'),tt=$('#tt');
+function paint(){const p=P[pi];ch.style.setProperty('--b',p.b);ch.style.setProperty('--c',p.c);ch.style.setProperty('--d',p.d)}
+let tipT;const hideTip=()=>{clearTimeout(tipT);tipT=setTimeout(()=>tip.classList.remove('show'),3500)};
+function showTip(){tip.classList.add('show');hideTip()}
+tip.onmouseenter=()=>clearTimeout(tipT);tip.onmouseleave=hideTip;
+const nextColor=()=>{pi=(pi+1)%3;paint();showTip()};
+cb.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')nextColor()});
+cb.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')nextColor()});
+cb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextColor()}});
+$('#acc').onclick=e=>{const on=document.documentElement.classList.toggle('a11y');e.currentTarget.setAttribute('aria-pressed',String(on))};
+paint();setTimeout(showTip,2000);
+
+/* Olhos acompanham o ponteiro / toque */
+const eyes=$$('.eye',svg);
+function look(x,y){eyes.forEach(g=>{
+  const r=$('circle',g).getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,a=Math.atan2(y-cy,x-cx),d=Math.min(3,Math.hypot(x-cx,y-cy)/25);
+  $('.pupil',g).setAttribute('transform',`translate(${(Math.cos(a)*d).toFixed(2)} ${(Math.sin(a)*d).toFixed(2)})`)})}
+addEventListener('pointermove',e=>look(e.clientX,e.clientY));
+addEventListener('pointerdown',e=>look(e.clientX,e.clientY));
+
+/* Língua: só ao clicar/tocar numa opção */
+let busy=false;
+function shoot(el){
+  if(reduce||busy)return;busy=true;
+  const r=el.getBoundingClientRect(),pt=new DOMPoint(r.left+r.width/2,r.top+r.height/2).matrixTransform(svg.getScreenCTM().inverse());
+  const ox=24,oy=64,A=130,H=70,R=220,t0=performance.now();tl.style.opacity=1;
+  (function f(t){
+    const e=t-t0;
+    if(e>A+H+R){tl.style.opacity=0;tt.setAttribute('r',0);busy=false;return}
+    const k=e<A?1-Math.pow(1-e/A,3):e<A+H?1:1-(e-A-H)/R,x=ox+(pt.x-ox)*k,y=oy+(pt.y-oy)*k;
+    tl.setAttribute('x2',x);tl.setAttribute('y2',y);tt.setAttribute('cx',x);tt.setAttribute('cy',y);tt.setAttribute('r',7*Math.min(1,k*3));
+    requestAnimationFrame(f)})(t0);
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#cham'))return;
+  const el=e.target.closest('button,a,select,[data-go],[data-plan]');if(el)shoot(el);
+},true);
+
+go(0);show(0);tick();
+</script>
+</body>
+</html>
