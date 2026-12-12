@@ -147,3 +147,112 @@ form input,form select{width:100%;padding:10px;border:2px solid var(--navy);bord
 </style>
 </head>
 <body>
+
+<header>
+  <button class="brand" data-go="0" aria-label="MICC — ir ao início">
+    <!-- Para usar a imagem oficial: troque este <svg> por <img src="logo-micc.png" alt="Emblema MICC" width="44" height="44"> -->
+    <svg viewBox="0 0 64 64" role="img" aria-label="Emblema MICC">
+      <circle cx="32" cy="32" r="30" fill="#12264A"/><circle cx="32" cy="32" r="25" fill="none" stroke="#C9A24B" stroke-width="2"/>
+      <text x="32" y="29" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#D8C3A0">MICC</text>
+      <ellipse cx="30" cy="42" rx="12" ry="5.5" fill="#D8C3A0"/><circle cx="20" cy="40" r="4" fill="#D8C3A0"/><circle cx="19" cy="39" r="1.3" fill="#12264A"/>
+      <path d="M42 42 C52 40 52 50 46 49 C43 48 44 45 47 46" fill="none" stroke="#D8C3A0" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span>MICC<small>Integração e Capacitação Corporativa</small></span>
+  </button>
+  <nav aria-label="Principal">
+    <button class="nv" data-go="1">Sobre</button>
+    <div class="dd">
+      <button class="nv" data-go="2" aria-haspopup="true">Solução ▾</button>
+      <ul class="menu">
+        <li><button data-go="2" data-t="#s1">Trilhas por Setor (Adm, RH e Financeiro)<small>Capacitação prática em rotinas e sistemas internos.</small></button></li>
+        <li><button data-go="2" data-t="#s2">Acessibilidade Nativa (Libras e Legendas)<small>Inclusão sensorial integrada em todas as aulas.</small></button></li>
+        <li><button data-go="2" data-t="#s3">Agente Guia de Voz por IA<small>Orientação falada passo a passo durante o aprendizado.</small></button></li>
+        <li><button data-go="2" data-t="#s4">Lembretes via API do WhatsApp<small>Notificações automáticas para evitar abandono das trilhas.</small></button></li>
+        <li><button data-go="2" data-t="#s5">Desafio Gamificado (Jogar Agora)<small>Seleciona e desliza até o bloco da gamificação.</small></button></li>
+      </ul>
+    </div>
+    <button class="nv" data-go="3">Planos</button>
+    <button class="btn hc" data-go="1" data-t="#form">Agendar demonstração</button>
+  </nav>
+</header>
+
+<main>
+<div class="track">
+
+  <!-- PAINEL 0 · INÍCIO -->
+  <section class="panel" aria-label="Início">
+    <div class="hero">
+      <div>
+        <h1>Integre e capacite sua equipe no piloto automático — com inclusão real desde o primeiro dia.</h1>
+        <p>Trilhas práticas para os setores Administrativo, RH e Financeiro com gamificação, lembretes no WhatsApp, Libras e guia de voz por IA.</p>
+        <div class="row">
+          <button class="btn" data-go="1" data-t="#form">Agendar demonstração gratuita</button>
+          <button class="btn alt" id="vid">Ver vídeo explicativo</button>
+        </div>
+      </div>
+      <div class="float" role="region" aria-roledescription="carrossel" aria-label="Como o MICC funciona">
+        <div class="stage" aria-live="off">
+          <div class="slide on">
+            <h3>1. Estruture suas trilhas sem travar os veteranos.</h3>
+            <p>Setup em 3 passos organizando trilhas para Adm, RH e Financeiro.</p>
+            <div class="mini">
+              <div class="tile"><b>Passo 1</b><br>Escolha os setores<br><span class="chip">Adm</span><span class="chip">RH</span><span class="chip">Financeiro</span></div>
+              <div class="tile"><b>Passo 2</b><br>Monte as trilhas<div class="bar"><i style="width:60%"></i></div>3 de 5 módulos</div>
+              <div class="tile"><b>Passo 3</b><br>Publique<br><span class="chip">✔ Trilhas ativas</span></div>
+            </div>
+          </div>
+          <div class="slide">
+            <h3>2. Capacitação acessível com Libras, voz IA e gamificação.</h3>
+            <p>Micro-módulo com janela de Libras, legendas sincronizadas e pontuação na trilha.</p>
+            <div class="vid">▶ Micro-módulo: emitir nota fiscal<div class="lib">🤟 Libras</div></div>
+            <div class="cap">Legenda: clique em “Nova nota” para começar.</div>
+            <div class="mini"><span class="chip">🎙 Agente de IA por Voz</span><span class="chip">⭐ 120 pts · Trilha 2 de 5</span></div>
+          </div>
+          <div class="slide">
+            <h3>3. Lembretes no WhatsApp e controle real de conclusão.</h3>
+            <p>Notificação pela API do WhatsApp e painel do gestor em tempo real.</p>
+            <div class="mini">
+              <div class="tile wa"><b>WhatsApp · MICC</b><br>Oi, Ana! Falta 1 etapa para concluir a trilha de hoje. 💪<br><small>Responda “OK” para continuar.</small></div>
+              <div class="tile"><b>Painel do gestor</b><br>Ana · Financeiro<div class="bar"><i style="width:100%"></i></div><span class="chip">100% integrado</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ctl">
+          <button id="cprev" aria-label="Cena anterior">‹</button>
+          <button data-s="0" aria-current="true" aria-label="Cena 1">1</button>
+          <button data-s="1" aria-label="Cena 2">2</button>
+          <button data-s="2" aria-label="Cena 3">3</button>
+          <button id="cnext" aria-label="Próxima cena">›</button>
+          <span class="sp"></span>
+          <button id="cpause" aria-pressed="false" aria-label="Pausar ou retomar">⏸</button>
+          <button id="csound" aria-pressed="false" aria-label="Ativar som (leitura em voz alta)">🔇</button>
+          <button id="ccc" aria-pressed="true" aria-label="Legendas">CC</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL 1 · SOBRE + CONTATO -->
+  <section class="panel" aria-label="Sobre">
+    <div class="wrap two">
+      <div>
+        <h2>Sobre o MICC</h2>
+        <p class="lead">O MICC (Método de Integração e Capacitação Corporativa) nasceu da união entre engenharia de software e vivência real em docência profissional e gestão de pessoas. Liderado por Antônio Carlos da Silva Carvalho e Júlia Aureliano Cordeiro, o método resolve um gargalo crítico das empresas: substituir o treinamento repetitivo e improvisado por trilhas digitais ágeis, acessíveis e mensuráveis — acelerando a produtividade de novos colaboradores e promovendo a inclusão real de profissionais PcDs e neurodivergentes.</p>
+        <div class="row">
+          <button class="btn" id="wa">WhatsApp Comercial</button>
+          <a class="btn alt" href="mailto:contato@micc.com.br">contato@micc.com.br</a>
+        </div>
+      </div>
+      <form class="card" id="form">
+        <h3>Agende sua demonstração gratuita</h3>
+        <label>Nome<input name="nome" required autocomplete="name"></label>
+        <label>Empresa<input name="empresa" required autocomplete="organization"></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" required autocomplete="tel" placeholder="(87) 99999-9999"></label>
+        <label>Setor principal<select name="setor"><option>Administrativo</option><option>RH</option><option>Financeiro</option><option>Vários setores</option></select></label>
+        <label>Tamanho da equipe<select name="equipe"><option>Até 15 colaboradores</option><option>16 a 50</option><option>51 a 150</option><option>Mais de 150</option></select></label>
+        <input type="hidden" name="plano" id="plano">
+        <p style="margin-top:14px"><button class="btn" type="submit">Enviar pedido de demonstração</button></p>
+        <p id="st" role="status"></p>
+      </form>
+    </div>
+  </section>
