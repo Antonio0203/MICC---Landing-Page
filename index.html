@@ -256,3 +256,104 @@ form input,form select{width:100%;padding:10px;border:2px solid var(--navy);bord
       </form>
     </div>
   </section>
+
+
+  <!-- PAINEL 2 · SOLUÇÃO + GAMIFICAÇÃO -->
+  <section class="panel" aria-label="Solução">
+    <div class="wrap">
+      <h2>Uma trilha para cada setor, acessível para todos</h2>
+      <div id="s1">
+        <p class="lead"><b>Trilhas por Setor:</b> capacitação prática em rotinas e sistemas internos.</p>
+        <div class="grid3">
+          <div class="card"><h3>Setor Administrativo</h3><p>Padronize atendimentos, fluxos internos, protocolos e uso de ferramentas do dia a dia, eliminando erros operacionais nos primeiros 90 dias.</p></div>
+          <div class="card"><h3>Recursos Humanos (RH)</h3><p>Automatize a integração cultural, políticas internas e treinamentos obrigatórios com acompanhamento individual e acessibilidade garantida para PcDs e neurodivergentes.</p></div>
+          <div class="card"><h3>Setor Financeiro</h3><p>Treine novos analistas e assistentes no passo a passo de ERPs, emissão de notas, conciliações e rotinas fiscais sem comprometer o tempo dos especialistas da área.</p></div>
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:0">
+        <div class="card" id="s2"><h3>Acessibilidade Nativa</h3><p>Janela de Libras e legendas sincronizadas: inclusão sensorial integrada em todas as aulas.</p></div>
+        <div class="card" id="s3"><h3>Agente Guia de Voz por IA</h3><p>Orientação falada passo a passo durante o aprendizado.</p></div>
+        <div class="card" id="s4"><h3>Lembretes via API do WhatsApp</h3><p>Notificações automáticas para evitar o abandono das trilhas.</p></div>
+      </div>
+      <div class="card game" id="s5">
+        <div>
+          <h3 style="font-size:26px">Onboarding que engaja de verdade</h3>
+          <p style="margin:10px 0 16px">Transforme processos repetitivos em missões práticas com pontuação, conquistas e evolução visível a cada etapa concluída.</p>
+          <button class="btn" id="play2">Jogar agora</button>
+        </div>
+        <div style="text-align:center">
+          <button class="ctrl" id="play" aria-label="Jogar o desafio Missão Onboarding, Nível 1">
+            <svg viewBox="0 0 300 150" aria-hidden="true">
+              <rect x="4" y="16" width="292" height="118" rx="14" fill="#E8E4DC" stroke="#12264A" stroke-width="4"/>
+              <rect x="20" y="30" width="260" height="90" rx="8" fill="#12264A"/>
+              <path d="M52 52h16v14h14v16H68v14H52V82H38V66h14z" fill="#1B1B1B" stroke="#D8C3A0" stroke-width="2"/>
+              <text x="150" y="50" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#D8C3A0">MISSÃO ONBOARDING: NÍVEL 1</text>
+              <rect x="105" y="58" width="90" height="28" rx="14" fill="#C9A24B"/>
+              <text x="150" y="77" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#12264A">▶ PLAY</text>
+              <rect x="116" y="98" width="28" height="8" rx="4" fill="#D8C3A0"/><rect x="156" y="98" width="28" height="8" rx="4" fill="#D8C3A0"/>
+              <text x="130" y="116" text-anchor="middle" font-family="Arial" font-size="7" fill="#D8C3A0">SELECT</text><text x="170" y="116" text-anchor="middle" font-family="Arial" font-size="7" fill="#D8C3A0">START</text>
+              <circle cx="222" cy="92" r="12" fill="#C8372D"/><circle cx="250" cy="80" r="12" fill="#C8372D"/>
+              <text x="222" y="96" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">B</text><text x="250" y="84" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">A</text>
+            </svg>
+            <span>Apertar Start para testar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL 3 · PLANOS -->
+  <section class="panel" aria-label="Planos">
+    <div class="wrap">
+      <h2>Planos de contratação e implantação</h2>
+      <p class="lead">Escolha o plano ideal para o tamanho da sua equipe e comece a integrar sem improviso.</p>
+      <div class="grid3">
+        <div class="card"><h3>MICC Essencial</h3><p>Porta de entrada</p><div class="price">R$ 247<small>/mês</small></div>
+          <ul><li>Até 15 colaboradores</li><li>Trilhas em vídeo e tutoriais</li><li>Libras e legendas nativas</li><li>Painel básico de progresso</li></ul>
+          <button class="btn" data-plan="essencial">Contratar o Essencial</button></div>
+        <div class="card rec"><span class="badge">RECOMENDADO</span><h3>MICC Pro</h3><p>Equilíbrio entre recursos e custo</p><div class="price">R$ 597<small>/mês</small></div>
+          <ul><li>Até 50 colaboradores</li><li>Tudo do Essencial +</li><li>Lembretes via API WhatsApp</li><li>Gamificação + IA tira-dúvidas</li></ul>
+          <button class="btn" data-plan="pro">Contratar o Pro</button></div>
+        <div class="card"><h3>MICC Enterprise</h3><p>Corporativo / Multi-setor</p><div class="price">R$ 1.197<small>/mês</small></div>
+          <ul><li>Até 150 colaboradores</li><li>Tudo do Plano Pro +</li><li>Agente Guia de Voz por IA</li><li>Multi-setores + Setup assistido</li></ul>
+          <button class="btn" data-plan="enterprise">Contratar o Enterprise</button></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<button class="arrow" id="prev" aria-label="Painel anterior">‹</button>
+<button class="arrow" id="next" aria-label="Próximo painel">›</button>
+<div class="pos" role="group" aria-label="Posição na página">
+  <button data-go="0">Início</button><button data-go="1">Sobre</button><button data-go="2">Solução</button><button data-go="3">Planos</button>
+</div>
+
+<!-- Modal do desafio -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Desafio gamificado MICC">
+  <div class="box"><button class="btn alt" id="x" style="float:right;padding:6px 12px" aria-label="Fechar desafio">✕</button><div id="gbox"></div></div>
+</div>
+
+<!-- Camaleão -->
+<div class="cham" id="cham">
+  <div class="tip" id="tip" role="status">Adapto o treinamento ao seu ritmo! Clique para mudar minha cor ou ativar o modo acessível.<br><button class="btn alt" id="acc" aria-pressed="false">Modo acessível</button></div>
+  <svg viewBox="0 0 160 110" aria-hidden="false" role="img" aria-label="Camaleão mascote do MICC">
+    <g class="body" id="cb" tabindex="0" role="button" aria-label="Mudar a cor do camaleão">
+      <path class="sb" d="M130 70 C158 64 156 100 138 96 C124 93 126 80 136 82" fill="none" stroke-width="9" stroke-linecap="round"/>
+      <path d="M66 84 L62 100 M110 84 L114 100" class="sc" fill="none" stroke-width="10" stroke-linecap="round"/>
+      <path d="M66 84 L62 100 M110 84 L114 100" class="sb" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <ellipse class="fb sc" cx="88" cy="62" rx="46" ry="28" stroke-width="3"/>
+      <path class="fc" d="M70 36 L78 25 L86 36 L94 26 L102 37 L110 29 L118 42 Z"/>
+      <path class="sd" d="M62 78 Q90 92 124 76" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <circle class="fd" cx="86" cy="62" r="4"/><circle class="fd" cx="102" cy="66" r="4"/><circle class="fd" cx="116" cy="58" r="3.5"/>
+      <ellipse class="fb sc" cx="48" cy="54" rx="28" ry="22" stroke-width="3"/>
+      <path class="fc" d="M30 40 L48 17 L66 38 Z"/>
+      <path class="sc" d="M22 63 Q34 70 46 63" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+      <g class="eye"><circle class="fd sc" cx="40" cy="47" r="10" stroke-width="3"/><circle class="pupil fc" cx="40" cy="47" r="5"/></g>
+      <g class="eye"><circle class="fd sc" cx="62" cy="45" r="8" stroke-width="3"/><circle class="pupil fc" cx="62" cy="45" r="4"/></g>
+    </g>
+    <line id="tl" x1="24" y1="64" x2="24" y2="64" stroke="#D9667A" stroke-width="5" stroke-linecap="round" style="opacity:0"/>
+    <circle id="tt" cx="24" cy="64" r="0" fill="#C0394F"/>
+  </svg>
+</div>
